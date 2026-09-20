@@ -126,7 +126,6 @@ jobs:
           docker build \
             --target production \
             -f Docker/php/Dockerfile \
-
             -t ${{ secrets.DOCKERHUB_USERNAME }}/laravel:${{ steps.meta.outputs.tag }} \
             -t ${{ secrets.DOCKERHUB_USERNAME }}/laravel:latest \
             .
