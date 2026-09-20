@@ -77,10 +77,11 @@ jobs:
           DB_USERNAME: laravel
           DB_PASSWORD: password
         run: php artisan migrate --force
-        # Install Node.js dependencies
+        # Install Node.js dependencies and Build
       - name: Install Node.js dependencies
         run: npm ci
-
+      - name: Build frontend
+        run: npm run build
       - name: Run tests
         env:
           DB_CONNECTION: mysql
