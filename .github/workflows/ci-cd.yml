@@ -52,6 +52,13 @@ jobs:
           extensions: mbstring, intl, pdo_mysql, zip
           coverage: none
 
+        # Setup Node.js
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+            node-version: '24'
+            cache: npm
+
       - name: Copy environment
         run: cp .env.example .env
 
@@ -70,6 +77,9 @@ jobs:
           DB_USERNAME: laravel
           DB_PASSWORD: password
         run: php artisan migrate --force
+        # Install Node.js dependencies
+      - name: Install Node.js dependencies
+        run: npm ci
 
       - name: Run tests
         env:
