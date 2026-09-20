@@ -1,9 +1,6 @@
 services:
     laravel:
-        build:
-            context: .
-            dockerfile: Docker/php/Dockerfile
-            target: production
+        image: mahmoudemad000/laravel:latest
         volumes:
             - laravel_storage:/var/www/html/storage
         networks:
@@ -19,9 +16,7 @@ services:
                 condition: service_healthy
 
     nginx:
-        build:
-            context: .
-            dockerfile: Docker/nginx/Dockerfile
+        image: mahmoudemad000/nginx:latest
         ports:
             - "80:80"
         networks:
