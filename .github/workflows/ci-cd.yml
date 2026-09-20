@@ -125,14 +125,26 @@ jobs:
         run: |
           docker build \
             --target production \
-            -t ${{ secrets.DOCKERHUB_USERNAME }}/laravel-api:${{ steps.meta.outputs.tag }} \
-            -t ${{ secrets.DOCKERHUB_USERNAME }}/laravel-api:latest \
+            -f Docker/php/Dockerfile \
+            -t ${{ secrets.DOCKERHUB_USERNAME }}/laravel:${{ steps.meta.outputs.tag }} \
+            -t ${{ secrets.DOCKERHUB_USERNAME }}/laravel:latest \
             .
-
+      - name: Build nginx image
+        run: |
+          docker build \
+            -f Docker/nginx/Dockerfile \
+            -t ${{ secrets.DOCKERHUB_USERNAME }}/nginx:${{ steps.meta.outputs.tag }} \
+            -t ${{ secrets.DOCKERHUB_USERNAME }}/nginx:latest \
+            .
+      - name: Push nginx image
+        run: |
+          docker push ${{ secrets.DOCKERHUB_USERNAME }}/nginx:${{ steps.meta.outputs.tag }}
+          docker push ${{ secrets.DOCKERHUB_USERNAME }}/nginx:latest
+          
       - name: Push Docker image
         run: |
-          docker push ${{ secrets.DOCKERHUB_USERNAME }}/laravel-api:${{ steps.meta.outputs.tag }}
-          docker push ${{ secrets.DOCKERHUB_USERNAME }}/laravel-api:latest
+          docker push ${{ secrets.DOCKERHUB_USERNAME }}/laravel:${{ steps.meta.outputs.tag }}
+          docker push ${{ secrets.DOCKERHUB_USERNAME }}/laravel:latest
 
 
 #   # ==========================================
@@ -156,7 +168,7 @@ jobs:
 
 #           script: |
 
-#             cd /var/www/laravel-api
+#             cd /var/www/laravel
 
 #             docker compose pull
 

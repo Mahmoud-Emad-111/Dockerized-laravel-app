@@ -88,33 +88,11 @@ CMD ["php-fpm"]
 # --------------------------------------------------
 FROM base AS production
 
-# COPY composer.json composer.lock ./
 
-# RUN composer install \
-#     --no-dev \
-#     --no-interaction \
-#     --prefer-dist \
-#     --optimize-autoloader \
-#     --no-scripts
-
-# COPY . .
-
-# COPY package*.json ./
-# RUN npm ci
-
-
-# RUN npm run build
 
 COPY --from=build /var/www/html /var/www/html
 
-# RUN composer dump-autoload --optimize
 
-# RUN php artisan package:discover --ansi
-
-# RUN php artisan optimize
-# RUN chown -R www-data:www-data \
-#     storage \
-#     bootstrap/cache
 
 USER www-data
 
